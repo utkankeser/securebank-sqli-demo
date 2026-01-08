@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <div class="dashboard-box">
+            <!-- Header -->
+            <div class="dashboard-header">
+                <div class="logo-small">
+                    <span class="logo-icon">🏦</span>
+                    <span>SecureBank</span>
+                </div>
+                <a href="{{ url_for('logout') }}" class="btn-logout">Logout</a>
+            </div>
+
+            <!-- Security Mode Banner -->
+            {% if secure_mode %}
+            <div class="mode-banner secure">
+                🔒 SECURE MODE - SQL Injection Protected
+            </div>
+            {% else %}
+            <div class="mode-banner vulnerable">
+                ⚠️ VULNERABLE MODE - You may have bypassed authentication!
+            </div>
+            {% endif %}
+
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <h1>Welcome, {{ full_name }}!</h1>
+                <p class="username">@{{ username }}</p>
+            </div>
+
+            <!-- Account Balance Card -->
+            <div class="balance-card">
+                <div class="balance-label">Available Balance</div>
+                <div class="balance-amount">${{ "{:,.2f}".format(balance) }}</div>
+                <div class="balance-info">Last updated: Just now</div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <h3>Quick Actions</h3>
+                <div class="action-grid">
+                    <div class="action-item">
+                        <span class="action-icon">💸</span>
+                        <span>Transfer</span>
+                    </div>
+                    <div class="action-item">
+                        <span class="action-icon">📱</span>
+                        <span>Pay Bills</span>
+                    </div>
+                    <div class="action-item">
+                        <span class="action-icon">📊</span>
+                        <span>Statements</span>
+                    </div>
+                    <div class="action-item">
+                        <span class="action-icon">⚙️</span>
+                        <span>Settings</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Info -->
+            {% if not secure_mode %}
+            <div class="security-warning">
+                <h3>🔓 Security Vulnerability Demo</h3>
+                <p>If you accessed this dashboard using SQL injection
+                    (e.g., <code>admin' --</code>), you have successfully
+                    exploited the vulnerability!</p>
+                <p>The application is running in <strong>VULNERABLE</strong> mode.
+                    Restart with <code>--secure</code> flag to see the fix.</p>
+            </div>
+            {% endif %}
+
+            <!-- Footer -->
+            <div class="footer">
+                <p>⚠️ Educational Project - Do Not Use for Real Banking</p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

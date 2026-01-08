@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank - Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <div class="login-box">
+            <!-- Logo and Header -->
+            <div class="logo">
+                <div class="logo-icon">🏦</div>
+                <h1>SecureBank</h1>
+                <p class="tagline">Your Trusted Banking Partner</p>
+            </div>
+
+            <!-- Security Mode Banner -->
+            {% if secure_mode %}
+            <div class="mode-banner secure">
+                🔒 SECURE MODE - SQL Injection Protected
+            </div>
+            {% else %}
+            <div class="mode-banner vulnerable">
+                ⚠️ VULNERABLE MODE - For Educational Purposes Only
+            </div>
+            {% endif %}
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            <!-- Error Message -->
+            {% if error %}
+            <div class="alert alert-error">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <!-- Login Form -->
+            <form method="POST" action="{{ url_for('login') }}" class="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Enter your username" required
+                        autofocus>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="btn-login">
+                    Sign In
+                </button>
+            </form>
+
+            <!-- Demo Credentials -->
+            <div class="demo-info">
+                <p><strong>Demo Credentials:</strong></p>
+                <code>admin / admin123</code>
+
+                {% if not secure_mode %}
+                <div class="attack-hint">
+                    <p><strong>🎯 SQL Injection Test:</strong></p>
+                    <p style="margin: 5px 0;"><code>Username:</code> <code
+                            style="background: #e53e3e;">admin&#39; --</code></p>
+                    <p style="margin: 5px 0;"><code>Password:</code> <code style="background: #e53e3e;">anything</code>
+                    </p>
+                    <p style="font-size: 11px; color: #718096; margin-top: 10px;">The &#39; -- bypasses password check!
+                    </p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+                <p>⚠️ Educational Project - Do Not Use for Real Banking</p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
